@@ -9,6 +9,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import NewChallenge from "./pages/admin/NewChallenge";
 import ProfilePageAdmin from "./pages/admin/ProfilePageAdmin";
 import ViewChallenges from "./pages/admin/ViewChallenges";
+import ChallengeEditor from "./pages/ChallengeEditor";  // ✅ import the new page
 
 function App() {
   return (
@@ -16,16 +17,21 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
-        
-        {/* Dashboard + Sub-pages */}
+
+        {/* Student Dashboard + Sub-pages */}
         <Route path="/dashboard" element={<StudentDashboardPage />} />
         <Route path="/challenges" element={<ChallengesPage />} />
         <Route path="/submissions" element={<SubmissionsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+
+        {/* Admin Panel */}
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/newchallenge" element={<NewChallenge />} />
         <Route path="/admin/profilepageadmin" element={<ProfilePageAdmin />} />
         <Route path="/admin/viewchallenges" element={<ViewChallenges />} />
+
+        {/* ✅ New Route for Challenge Editor */}
+        <Route path="/challenge/:id/editor" element={<ChallengeEditor />} />
       </Routes>
     </BrowserRouter>
   );

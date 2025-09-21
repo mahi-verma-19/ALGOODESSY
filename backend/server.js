@@ -4,6 +4,8 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import challengeRoutes from "./routes/challengeRoutes.js";
+import executeRoutes from "./routes/executeRoutes.js"; // ✅ add this
+
 dotenv.config();
 connectDB();
 
@@ -16,9 +18,10 @@ app.get("/", (req, res) => {
   res.send("Algoodyseeey Backend API is running...");
 });
 
-// Import routes (to be created later)
+// Routes
 app.use("/api", authRoutes);
 app.use("/api/challenges", challengeRoutes);
+app.use("/api/execute", executeRoutes); // ✅ mount new route
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

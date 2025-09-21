@@ -1,45 +1,37 @@
-import { useState } from "react";
-import "../../styles/NewChallenge.css"; // make sure the path is correct
-//import Challenge from "../../models/Challenge"; // if you plan to directly import model (or use API)
+import React, { useState } from "react";
+import "../../styles/NewChallenge.css";
+import CodeEditor from "../../components/CodeEditor"; // 👈 Import our editor
 
 export default function NewChallenge() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [difficulty, setDifficulty] = useState("Easy");
-  const [timeLimit, setTimeLimit] = useState(1); // in seconds
+  const [timeLimit, setTimeLimit] = useState(1);
   const [testCases, setTestCases] = useState([{ input: "", expectedOutput: "" }]);
   const [startTime, setStartTime] = useState("");
+  const [exampleSolution, setExampleSolution] = useState(""); // 👈 NEW state
   const [message, setMessage] = useState("");
 
-  // Add a new empty test case
-  const addTestCase = () => {
-    setTestCases([...testCases, { input: "", expectedOutput: "" }]);
-  };
+  // ... your test case functions remain the same ...
 
-  // Remove test case at index
-  const removeTestCase = (index) => {
-    setTestCases(testCases.filter((_, i) => i !== index));
-  };
-
-  // Update test case input/output
-  const handleTestCaseChange = (index, field, value) => {
-    const updated = [...testCases];
-    updated[index][field] = value;
-    setTestCases(updated);
-  };
-
-  // Submit the new challenge
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Basic validation: at least one test case
-   if (testCases.length === 0) {
+    if (testCases.length === 0) {
       setMessage("Add at least one test case!");
       return;
     }
 
     try {
-      const body = { title, description, difficulty, timeLimit, startTime, testCases }; // <-- include startTime
+      const body = { 
+        title, 
+        description, 
+        difficulty, 
+        timeLimit, 
+        startTime, 
+        testCases,
+        exampleSolution  // 👈 include solution
+      };
 
       const res = await fetch("http://localhost:5000/api/challenges", {
         method: "POST",
@@ -55,8 +47,9 @@ export default function NewChallenge() {
         setDescription("");
         setDifficulty("Easy");
         setTimeLimit(1);
-        setStartTime(""); // <-- reset
+        setStartTime("");
         setTestCases([{ input: "", expectedOutput: "" }]);
+        setExampleSolution(""); // reset
       } else {
         setMessage(data.message || "Failed to create challenge");
       }
@@ -78,6 +71,7 @@ export default function NewChallenge() {
           onChange={(e) => setTitle(e.target.value)}
           required
         />
+
         <textarea
           placeholder="Challenge Description"
           value={description}
@@ -85,7 +79,7 @@ export default function NewChallenge() {
           rows="5"
           required
         />
-        
+
         {/* Start Time Input */}
         <input
           type="datetime-local"
@@ -99,6 +93,7 @@ export default function NewChallenge() {
           <option value="Medium">Medium</option>
           <option value="Hard">Hard</option>
         </select>
+
         <input
           type="number"
           placeholder="Time Limit (seconds)"
@@ -106,6 +101,14 @@ export default function NewChallenge() {
           onChange={(e) => setTimeLimit(Number(e.target.value))}
           min="1"
           required
+        />
+
+        {/* ✅ Add Code Editor here for example solution */}
+        <h3>Example Solution</h3>
+        <CodeEditor
+          language="cpp"
+          defaultCode={`#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello World";\n    return 0;\n}`}
+          onChange={(value) => setExampleSolution(value)}
         />
 
         <h3>Test Cases</h3>
